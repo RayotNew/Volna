@@ -13,9 +13,9 @@
 
 В этой среде сборка выполнялась с:
 - `RUSTUP_HOME=C:/Users/Admin/.rustup`, `CARGO_HOME=C:/Users/Admin/.cargo`
-- `PATH` = `C:/Users/Admin/.cargo/bin;C:/tools/winlibs/mingw64/bin`
+- `PATH` = `C:/Users/Admin/.cargo/bin;D:/System folders/Documents/ProjectVolna/tools/winlibs/mingw64/bin`
 - `CARGO_TARGET_DIR=target_build`
-- NSIS: `C:/tools/nsis/nsis-3.10/makensis.exe`
+- NSIS: `D:/System folders/Documents/ProjectVolna/tools/nsis/nsis-3.10/makensis.exe`
 
 ## Загрузка шрифтов и libmpv-2.dll
 
@@ -69,7 +69,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build_release.ps1 -Version 1.0.
 | Параметр | По умолчанию | Описание |
 |---|---|---|
 | `-Version` | `1.0.0` | версия для имени установщика и реестра |
-| `-NsisDir` | `C:\tools\nsis\nsis-3.10` | каталог с `makensis.exe` |
+| `-NsisDir` | `D:\System folders\Documents\ProjectVolna\tools\nsis\nsis-3.10` | каталог с `makensis.exe` |
 | `-TargetDir` | `target_build` | значение `CARGO_TARGET_DIR` |
 | `-SkipFetchLibmpv` | выкл. | не вызывать загрузку DLL (если уже есть) |
 | `-SkipInstaller` | выкл. | только собрать приложение и `SHA256SUMS.txt` |
@@ -90,7 +90,7 @@ powershell -ExecutionPolicy Bypass -File scripts\build_release.ps1 -Version 1.0.
 
 ```powershell
 cd installer
-& 'C:\tools\nsis\nsis-3.10\makensis.exe' `
+& 'D:\System folders\Documents\ProjectVolna\tools\nsis\nsis-3.10\makensis.exe' `
   /DVOLNA_VERSION=1.0.0 `
   /DVOLNA_SOURCE='..\target_build\release' `
   /DVOLNA_ARCH=x86_64 `

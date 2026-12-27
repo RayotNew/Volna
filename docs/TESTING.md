@@ -43,7 +43,7 @@ cargo test --locked -- --test-threads=1
 ```powershell
 python scripts\verify_install.py `
   --setup dist\Volna-Setup-1.0.0-x86_64.exe `
-  --dest C:\Temp\volna_install_check `
+  --dest D:\System folders\Documents\ProjectVolna\temp_check `
   --checksums dist\SHA256SUMS.txt `
   --media C:\Temp\volna_test\sample.mp4
 ```

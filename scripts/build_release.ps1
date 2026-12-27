@@ -11,11 +11,11 @@
 
     Examples:
       powershell -ExecutionPolicy Bypass -File scripts\build_release.ps1
-      powershell -ExecutionPolicy Bypass -File scripts\build_release.ps1 -Version 1.0.0 -NsisDir C:\tools\nsis\nsis-3.10
+      powershell -ExecutionPolicy Bypass -File scripts\build_release.ps1 -Version 1.0.0 -NsisDir 'D:\System folders\Documents\ProjectVolna\tools\nsis\nsis-3.10'
 #>
 param(
     [string]$Version = '1.0.0',
-    [string]$NsisDir = 'C:\tools\nsis\nsis-3.10',
+    [string]$NsisDir = 'D:\System folders\Documents\ProjectVolna\tools\nsis\nsis-3.10',
     [string]$TargetDir = 'target_build',
     [switch]$SkipFetchLibmpv,
     [switch]$SkipInstaller
@@ -30,7 +30,7 @@ $cargoBin = Join-Path $env:USERPROFILE '.cargo\bin'
 if ((Test-Path $cargoBin) -and (($env:PATH -split ';') -notcontains $cargoBin)) {
     $env:PATH = "$cargoBin;$env:PATH"
 }
-$mingwBin = 'C:\tools\winlibs\mingw64\bin'
+$mingwBin = 'D:\System folders\Documents\ProjectVolna\tools\winlibs\mingw64\bin'
 if ((Test-Path $mingwBin) -and (($env:PATH -split ';') -notcontains $mingwBin)) {
     $env:PATH = "$mingwBin;$env:PATH"
 }
