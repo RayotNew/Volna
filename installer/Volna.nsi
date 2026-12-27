@@ -1,4 +1,4 @@
-; Volna — установщик для Windows (NSIS 3.x)
+﻿; Volna — установщик для Windows (NSIS 3.x)
 ; Сборка: scripts\build_release.ps1 либо makensis /DVOLNA_VERSION=1.0.0 ...
 ; Параметры сборки:
 ;   VOLNA_VERSION   — версия приложения (из Cargo.toml)
@@ -26,6 +26,7 @@ OutFile "..\dist\Volna-Setup-${VOLNA_VERSION}-${VOLNA_ARCH}.exe"
 InstallDir "$LOCALAPPDATA\Programs\Volna"
 InstallDirRegKey HKCU "${REG_KEY}" "InstallDir"
 RequestExecutionLevel user
+Unicode true
 SetCompressor /SOLID lzma
 ShowInstDetails show
 ShowUninstDetails show
@@ -54,9 +55,21 @@ ShowUninstDetails show
 !insertmacro MUI_LANGUAGE "Russian"
 !insertmacro MUI_LANGUAGE "English"
 
+; === Локализованные названия компонентов =====================================
+
+LangString SEC_CORE_NAME ${LANG_RUSSIAN} "Volna (обязательно)"
+LangString SEC_CORE_NAME ${LANG_ENGLISH} "Volna (required)"
+LangString SEC_STARTMENU_NAME ${LANG_RUSSIAN} "Ярлыки в меню «Пуск»"
+LangString SEC_STARTMENU_NAME ${LANG_ENGLISH} "Start Menu shortcuts"
+LangString SEC_DESKTOP_NAME ${LANG_RUSSIAN} "Ярлык на рабочем столе"
+LangString SEC_DESKTOP_NAME ${LANG_ENGLISH} "Desktop shortcut"
+
+LangString MSG_ROOT_DIR ${LANG_RUSSIAN} "Выберите отдельную папку для установки, а не корень диска.$\r$\n$\r$\nНапример: $LOCALAPPDATA\Programs\Volna или C:\Program Files\Volna"
+LangString MSG_ROOT_DIR ${LANG_ENGLISH} "Please choose a specific folder for installation, not the drive root.$\r$\n$\r$\nFor example: $LOCALAPPDATA\Programs\Volna or C:\Program Files\Volna"
+
 ; === Компоненты =============================================================
 
-Section "Volna (обязательно)" SEC_CORE
+Section $(SEC_CORE_NAME) SEC_CORE
   SectionIn RO
   SetOutPath "$INSTDIR"
 
@@ -84,12 +97,12 @@ Section "Volna (обязательно)" SEC_CORE
   WriteUninstaller "$INSTDIR\unins000.exe"
 SectionEnd
 
-Section "Ярлыки в меню «Пуск»" SEC_STARTMENU
+Section $(SEC_STARTMENU_NAME) SEC_STARTMENU
   CreateShortcut "$SMPROGRAMS\Volna\Volna.lnk" "$INSTDIR\volna.exe"
   CreateShortcut "$SMPROGRAMS\Volna\Удалить Volna.lnk" "$INSTDIR\unins000.exe"
 SectionEnd
 
-Section "Ярлык на рабочем столе" SEC_DESKTOP
+Section $(SEC_DESKTOP_NAME) SEC_DESKTOP
   CreateShortcut "$DESKTOP\Volna.lnk" "$INSTDIR\volna.exe"
 SectionEnd
 
@@ -179,10 +192,16 @@ init_done:
 FunctionEnd
 
 Function .onVerifyInstDir
+  ; Блокируем установку в корень диска (C:\, D:\ и т.п.).
+  ; Путь вроде C:\Program Files\Volna разрешён.
   StrLen $0 "$INSTDIR"
-  IntCmp $0 3 0 valid_dir
-    Abort "Выберите отдельную папку для установки (не корень диска)."
-  valid_dir:
+  IntCmp $0 3 bad_dir bad_dir valid_dir
+
+bad_dir:
+  MessageBox MB_OK|MB_ICONEXCLAMATION "$(MSG_ROOT_DIR)"
+  Abort
+
+valid_dir:
 FunctionEnd
 
 ; === Удаление ===============================================================
