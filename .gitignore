@@ -1,0 +1,18 @@
+# Сборка Rust
+/target/
+/target_build/
+
+# Среда выполнения и дистрибутивы (libmpv-2.dll 118 МБ, установщик 36 МБ)
+/runtime/libmpv-2.dll
+/assets/fonts/*.ttf
+/dist/
+/installer/Output/
+
+# Тестовые и временные файлы
+/tests/fixtures/
+*.log
+*.tmp
+.DS_Store
+
+# Ключ деплоя (локально)
+.git_deploy_key*
